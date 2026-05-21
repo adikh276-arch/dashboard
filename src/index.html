@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeaseHub — Operations Dashboard</title>
+  <meta name="description" content="LeaseHub leasing operations command center for managers, operators, and portfolio teams." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="26" height="26" rx="7" fill="#064274"/>
+        <path d="M6 19V11L13 7L20 11V19H16V15H10V19H6Z" fill="white" fill-opacity="0.95"/>
+        <circle cx="13" cy="10.5" r="2" fill="white"/>
+      </svg>
+      <span class="brand-name">Lease<strong>Hub</strong></span>
+    </div>
+
+    <nav class="sidenav">
+      <a href="#" class="sn-link active" id="nav-dashboard">
+        <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-showings">
+        <i data-lucide="calendar-days"></i><span>Showings</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-applications">
+        <i data-lucide="file-text"></i><span>Applications</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-deals">
+        <i data-lucide="handshake"></i><span>Deals</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-payments">
+        <i data-lucide="credit-card"></i><span>Payments</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-renewals">
+        <i data-lucide="repeat-2"></i><span>Renewals</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-messaging">
+        <i data-lucide="message-circle"></i><span>Messaging</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-documents">
+        <i data-lucide="folder-open"></i><span>Documents</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-leads">
+        <i data-lucide="users"></i><span>Leads</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-properties">
+        <i data-lucide="building-2"></i><span>Properties</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-reports">
+        <i data-lucide="bar-chart-3"></i><span>Reports</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-integrations">
+        <i data-lucide="blocks"></i><span>Integrations</span>
+      </a>
+      <a href="#" class="sn-link" id="nav-settings">
+        <i data-lucide="settings"></i><span>Settings</span>
+      </a>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <i data-lucide="globe"></i>
+      <div class="sf-text">
+        <strong>Orbit Properties</strong>
+        <span>Building better living experiences.</span>
+      </div>
+    </div>
+    <div class="sidebar-collapse" style="padding: 16px 24px; color: var(--t3); display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: var(--text-sm); font-weight: 500;">
+      <i data-lucide="chevron-left" style="width: 18px; height: 18px;"></i>
+      <span>Collapse</span>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <div class="main-wrap">
+
+    <!-- TOP HEADER -->
+    <header class="topbar" id="topbar">
+      <div class="tb-left">
+        <button class="tb-icon-btn" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="tb-avatar" style="width: 36px; height: 36px; border-radius: 50%; background: #E2E8F0; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #334155; font-size: 14px;">JH</div>
+        <div class="tb-user">
+          <span class="tb-welcome">Welcome, John</span>
+        </div>
+        <div class="tb-sep"></div>
+        <div class="tb-portfolio-wrap">
+          <button class="tb-portfolio-btn" id="portfolio-btn">
+            <span>Orbit Properties</span>
+            <i data-lucide="chevron-down" class="port-chevron"></i>
+          </button>
+        </div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-search" id="global-search">
+          <i data-lucide="search" class="search-ico"></i>
+          <input type="text" id="global-search-input" placeholder="Search properties, leads, applications..." />
+          <kbd class="search-kbd">⌘K</kbd>
+        </div>
+        <button class="tb-icon-btn badge-btn" id="notif-btn" aria-label="Notifications">
+          <i data-lucide="bell"></i>
+          <span class="badge-dot">5</span>
+        </button>
+        <button class="tb-icon-btn" id="help-btn" aria-label="Help">
+          <i data-lucide="help-circle"></i>
+        </button>
+        <div class="tb-avatar" style="width: 36px; height: 36px; border-radius: 50%; background: #E2E8F0; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #334155; font-size: 14px; margin-left: 8px;">JH</div>
+        <button class="tb-icon-btn" id="settings-btn" aria-label="Settings">
+          <i data-lucide="settings"></i>
+        </button>
+        <div class="tb-profile" id="profile-btn" aria-label="Profile">
+          <span>JH</span>
+        </div>
+      </div>
+    </header>
+
+      <!-- GLOBAL SUB-NAVIGATION -->
+      <div class="sub-nav">
+        <div class="sn-tabs">
+          <button class="sn-tab" data-tab="tab-overview">Overview</button>
+          <button class="sn-tab active" data-tab="tab-properties">Properties</button>
+          <button class="sn-tab" data-tab="tab-team">Team</button>
+        </div>
+        <div class="sn-right" style="display: flex; align-items: center; gap: 16px;">
+            <div class="dd-btn" style="background: #fff; font-size: 13px; font-weight: 500; color: var(--t1);">
+              Property Manager <i data-lucide="chevron-down"></i>
+            </div>
+            <div class="dd-btn" style="background: #fff; font-size: 13px; font-weight: 500; color: var(--t1);">
+              Neighbourhood <i data-lucide="chevron-down"></i>
+            </div>
+            <span style="font-size: 13px; font-weight: 500; color: var(--t2); margin-left: 8px;">Date Range</span>
+            <div class="dd-btn" style="background: #fff; font-size: 13px; font-weight: 500; color: var(--t1);">
+              Year to Date <i data-lucide="chevron-down"></i>
+            </div>
+          </div>
+        </div>
+
+    <!-- SCROLLABLE VIEWPORT -->
+    <div class="viewport">
+        
+        <!-- TAB 1: OVERVIEW -->
+        <div id="tab-overview" class="tab-pane">
+      
+      <!-- MASTER GRID LAYOUT MATCHING WIREFRAME -->
+      <div class="main-grid">
+
+        <!-- ══════════════════════════════════════
+             ROW 1: ACTION QUEUE
+        ══════════════════════════════════════ -->
+        <section class="panel" id="action-queue">
+          <div class="panel-hd">
+            <div class="panel-hd-left">
+              <span class="panel-title">Action Queue</span>
+              <span class="panel-sub">What needs your attention</span>
+            </div>
+            <div class="panel-hd-right">
+              <a href="#" class="view-link">View all (24)</a>
+            </div>
+          </div>
+          <div class="aq-row">
+            <div class="aq-card">
+              <div class="aq-ico aq-red"><i data-lucide="triangle-alert"></i></div>
+              <div class="aq-body">
+                <div class="aq-num">12</div>
+                <div class="aq-lbl">High-intent leads</div>
+                <div class="aq-sub">Untouched &gt; 24h</div>
+              </div>
+            </div>
+            <div class="aq-card">
+              <div class="aq-ico aq-amber"><i data-lucide="clock"></i></div>
+              <div class="aq-body">
+                <div class="aq-num">8</div>
+                <div class="aq-lbl">SLA risk</div>
+                <div class="aq-sub">Responses &gt; 24h</div>
+              </div>
+            </div>
+            <div class="aq-card">
+              <div class="aq-ico aq-yellow"><i data-lucide="file-signature"></i></div>
+              <div class="aq-body">
+                <div class="aq-num">5</div>
+                <div class="aq-lbl">Pending approvals</div>
+                <div class="aq-sub">Applications</div>
+              </div>
+            </div>
+            <div class="aq-card">
+              <div class="aq-ico aq-purple"><i data-lucide="user-check"></i></div>
+              <div class="aq-body">
+                <div class="aq-num">6</div>
+                <div class="aq-lbl">Screenings pending</div>
+                <div class="aq-sub">Background checks</div>
+              </div>
+            </div>
+            <div class="aq-card">
+              <div class="aq-ico aq-blue"><i data-lucide="calendar-check"></i></div>
+              <div class="aq-body">
+                <div class="aq-num">6</div>
+                <div class="aq-lbl">Move-ins due</div>
+                <div class="aq-sub">Next 7 days</div>
+              </div>
+            </div>
+            <div class="aq-card">
+              <div class="aq-ico aq-green"><i data-lucide="shield-check"></i></div>
+              <div class="aq-body">
+                <div class="aq-num">4</div>
+                <div class="aq-lbl">External approvals</div>
+                <div class="aq-sub">Agent requests</div>
+              </div>
+            </div>
+            <div class="aq-card">
+              <div class="aq-ico aq-gray"><i data-lucide="copy-check"></i></div>
+              <div class="aq-body">
+                <div class="aq-num">3</div>
+                <div class="aq-lbl">Sublet approvals</div>
+                <div class="aq-sub">Pending review</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             ROW 1 & 2: AI BRIEFING
+        ══════════════════════════════════════ -->
+        <aside class="panel ai-panel" id="ai-briefing">
+          <div class="panel-hd">
+            <span class="panel-title">AI Management Briefing</span>
+            <button class="dd-btn sm" id="ai-period-btn">Today <i data-lucide="chevron-down"></i></button>
+          </div>
+          <div class="ai-body">
+            <div class="ai-item">
+              <i data-lucide="sparkles" class="ai-icon ai-blue-icon"></i>
+              <p>Back Bay leasing slowed 12% due to screening delays and agent follow-ups. 14 high-intent leads untouched for more than 24h.</p>
+            </div>
+            <div class="ai-item">
+              <i data-lucide="trending-up" class="ai-icon ai-green-icon"></i>
+              <p>Showings increased by 12% compared to yesterday.</p>
+            </div>
+            <div class="ai-item">
+              <i data-lucide="trending-down" class="ai-icon ai-red-icon"></i>
+              <p>Screening delays increased at 3 properties.</p>
+            </div>
+            <div class="ai-item">
+              <i data-lucide="trending-down" class="ai-icon ai-amber-icon"></i>
+              <p>Lease conversion rate dropped by 6% this week.</p>
+            </div>
+          </div>
+          <div class="panel-ft">
+            <a href="#" class="view-link">View full analysis &rarr;</a>
+          </div>
+        </aside>
+
+        <!-- ══════════════════════════════════════
+             ROW 2: LEASING SNAPSHOT
+        ══════════════════════════════════════ -->
+        <section class="panel" id="leasing-snapshot">
+          <div class="panel-hd">
+            <div class="panel-hd-left">
+              <span class="panel-title">Leasing Snapshot (Who)</span>
+              <span class="panel-sub">Key metrics across your portfolio</span>
+            </div>
+            <div class="panel-hd-right">
+              <div class="toggle-grp" id="snapshot-toggle">
+                <button class="tgl active" data-period="wow">WoW</button>
+                <button class="tgl" data-period="mom">MoM</button>
+                <button class="tgl" data-period="yoy">YoY</button>
+              </div>
+              <button class="ico-btn-outline" id="snapshot-cal-btn" aria-label="Calendar">
+                <i data-lucide="calendar"></i>
+              </button>
+            </div>
+          </div>
+          <div class="snap-metrics">
+            <div class="snap-kpi">
+              <div class="sk-name"><i data-lucide="layout-grid"></i> Active Listings / Units</div>
+              <div class="sk-val">482</div>
+              <div class="sk-delta up">&uarr; 5% vs last week</div>
+            </div>
+            <div class="snap-sep"></div>
+            <div class="snap-kpi">
+              <div class="sk-name"><i data-lucide="users"></i> New Leads</div>
+              <div class="sk-val">156</div>
+              <div class="sk-delta up">&uarr; 12% vs last week</div>
+            </div>
+            <div class="snap-sep"></div>
+            <div class="snap-kpi">
+              <div class="sk-name"><i data-lucide="calendar-days"></i> Scheduled Showings</div>
+              <div class="sk-val">98</div>
+              <div class="sk-delta up">&uarr; 8% vs last week</div>
+            </div>
+            <div class="snap-sep"></div>
+            <div class="snap-kpi">
+              <div class="sk-name"><i data-lucide="file-text"></i> Active Applications</div>
+              <div class="sk-val">62</div>
+              <div class="sk-delta up">&uarr; 5% vs last week</div>
+            </div>
+            <div class="snap-sep"></div>
+            <div class="snap-kpi">
+              <div class="sk-name"><i data-lucide="check-circle-2"></i> Approved Applications</div>
+              <div class="sk-val">28</div>
+              <div class="sk-delta up">&uarr; 7% vs last week</div>
+            </div>
+            <div class="snap-sep"></div>
+            <div class="snap-kpi">
+              <div class="sk-name"><i data-lucide="file-signature"></i> Executed Leases</div>
+              <div class="sk-val">16</div>
+              <div class="sk-delta up">&uarr; 14% vs last week</div>
+            </div>
+            <div class="snap-sep"></div>
+            <div class="snap-kpi">
+              <div class="sk-name"><i data-lucide="circle-dollar-sign"></i> Rent Value Closed</div>
+              <div class="sk-val">$48,210</div>
+              <div class="sk-delta up">&uarr; 9% vs last week</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             ROW 3: FUNNEL | SCREENING | SLA | SOURCE
+        ══════════════════════════════════════ -->
+        
+        <!-- Col 1: Leasing Funnel -->
+        <section class="panel funnel-panel" id="leasing-funnel">
+          <div class="panel-hd">
+            <span class="panel-title">Leasing Funnel</span>
+            <div class="panel-hd-right">
+              <button class="dd-btn" id="funnel-dd-btn">Standard Leasing <i data-lucide="chevron-down"></i></button>
+              <button class="dd-btn" id="funnel-week-btn">This Week <i data-lucide="chevron-down"></i></button>
+            </div>
+          </div>
+          
+          <div class="funnel-body">
+            <!-- Positive Flow Row (8 nodes) -->
+            <div class="fn-pos-row">
+              <div class="fn-node">
+                <div class="fn-lbl">Leads<br/>Received</div>
+                <div class="fn-num">132</div>
+                <div class="fn-sub">In Pipeline<br/><strong>26</strong></div>
+              </div>
+              <i data-lucide="arrow-right" class="fn-arrow pos-arrow"></i>
+              <div class="fn-node">
+                <div class="fn-lbl">Qualified</div>
+                <div class="fn-num">98</div>
+                <div class="fn-conv">74.2%</div>
+              </div>
+              <i data-lucide="arrow-right" class="fn-arrow pos-arrow"></i>
+              <div class="fn-node">
+                <div class="fn-lbl">Applications<br/>Submitted</div>
+                <div class="fn-num">62</div>
+                <div class="fn-conv">63.3%</div>
+              </div>
+              <i data-lucide="arrow-right" class="fn-arrow pos-arrow"></i>
+              <div class="fn-node">
+                <div class="fn-lbl">Screening<br/>Complete</div>
+                <div class="fn-num">40</div>
+                <div class="fn-conv">64.5%</div>
+              </div>
+              <i data-lucide="arrow-right" class="fn-arrow pos-arrow"></i>
+              <div class="fn-node">
+                <div class="fn-lbl">Approved</div>
+                <div class="fn-num">28</div>
+                <div class="fn-conv">70.0%</div>
+              </div>
+              <i data-lucide="arrow-right" class="fn-arrow pos-arrow"></i>
+              <div class="fn-node">
+                <div class="fn-lbl">Lease Sent</div>
+                <div class="fn-num">20</div>
+                <div class="fn-conv">71.4%</div>
+              </div>
+              <i data-lucide="arrow-right" class="fn-arrow pos-arrow"></i>
+              <div class="fn-node">
+                <div class="fn-lbl">Awaiting<br/>Signature</div>
+                <div class="fn-num">50</div>
+                <div class="fn-conv">83.3%</div>
+              </div>
+              <i data-lucide="arrow-right" class="fn-arrow pos-arrow"></i>
+              <div class="fn-node fn-ok">
+                <div class="fn-lbl">Fully Executed</div>
+                <div class="fn-num">16</div>
+                <div class="fn-conv">32.0%</div>
+              </div>
+            </div>
+
+            <!-- Negative Branches Row -->
+            <div class="fn-neg-row">
+              <div class="fn-neg-slot empty"></div>
+              <div class="fn-neg-gap"></div>
+              <div class="fn-neg-slot">
+                <i data-lucide="arrow-down" class="fn-drop-ico"></i>
+                <div class="fn-neg-node">
+                  <div class="fn-lbl">Unresponsive</div>
+                  <div class="fn-num fn-num-red">15</div>
+                  <div class="fn-conv fn-num-red">15.2%</div>
+                </div>
+              </div>
+              <div class="fn-neg-gap"></div>
+              <div class="fn-neg-slot">
+                <i data-lucide="arrow-down" class="fn-drop-ico"></i>
+                <div class="fn-neg-node">
+                  <div class="fn-lbl">Rejected</div>
+                  <div class="fn-num fn-num-red">5</div>
+                  <div class="fn-conv fn-num-red">8.1%</div>
+                </div>
+              </div>
+              <div class="fn-neg-gap"></div>
+              <div class="fn-neg-slot">
+                <i data-lucide="arrow-down" class="fn-drop-ico"></i>
+                <div class="fn-neg-node">
+                  <div class="fn-lbl">Failed Screening</div>
+                  <div class="fn-num fn-num-red">10</div>
+                  <div class="fn-conv fn-num-red">25.0%</div>
+                </div>
+              </div>
+              <div class="fn-neg-gap"></div>
+              <div class="fn-neg-slot">
+                <i data-lucide="arrow-down" class="fn-drop-ico"></i>
+                <div class="fn-neg-node">
+                  <div class="fn-lbl">Deals Lost</div>
+                  <div class="fn-num fn-num-red">10</div>
+                  <div class="fn-conv fn-num-red">25.0%</div>
+                </div>
+              </div>
+              <div class="fn-neg-gap"></div>
+              <div class="fn-neg-slot">
+                <i data-lucide="arrow-down" class="fn-drop-ico"></i>
+                <div class="fn-neg-node">
+                  <div class="fn-lbl">Not Shared</div>
+                  <div class="fn-num fn-num-red">15</div>
+                  <div class="fn-conv fn-num-red">30.0%</div>
+                </div>
+              </div>
+              <div class="fn-neg-gap"></div>
+              <div class="fn-neg-slot">
+                <i data-lucide="arrow-down" class="fn-drop-ico"></i>
+                <div class="fn-neg-node">
+                  <div class="fn-lbl">Expired / Withdrawn</div>
+                  <div class="fn-num fn-num-red">5</div>
+                  <div class="fn-conv fn-num-red">10.0%</div>
+                </div>
+              </div>
+              <div class="fn-neg-gap"></div>
+              <div class="fn-neg-slot empty"></div>
+            </div>
+          </div>
+          
+          <!-- Funnel Footer Stats -->
+          <div class="fn-footer-stats">
+            <div class="fn-stat">
+              <div class="fs-lbl">Overall Conversion<br/>Lead &rarr; Executed</div>
+              <div class="fs-val">12.1%</div>
+              <div class="fs-delta up">&uarr; 1.6pp vs last week</div>
+            </div>
+            <div class="fn-stat">
+              <div class="fs-lbl">Average Time to Lease<br/>(From Application)</div>
+              <div class="fs-val">12.4 days</div>
+              <div class="fs-delta up">&darr; 1.2 days vs last week</div>
+            </div>
+            <div class="fn-stat">
+              <div class="fs-lbl">Biggest Drop-off Stage<br/>(Applications &rarr; Screening)</div>
+              <div class="fs-val">-35.5%</div>
+              <div class="fs-delta dn">&uarr; 4.3pp vs last week</div>
+            </div>
+            <div class="fn-stat">
+              <div class="fs-lbl">Leads Untouched &gt; 24h</div>
+              <div class="fs-val">14</div>
+              <div class="fs-delta dn">&uarr; 3 vs last week</div>
+            </div>
+            <div class="fn-stat fn-stat-last">
+              <div class="fs-lbl">Bottleneck Stage<br/>Screening Complete</div>
+              <div class="fs-val">1.8 days <span>avg</span></div>
+              <a href="#" class="fs-link">View funnel analysis &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Col 2: Screening Operations -->
+        <section class="panel" id="screening-ops">
+          <div class="panel-hd">
+            <span class="panel-title">Screening Operations</span>
+            <div class="panel-hd-right">
+              <button class="dd-btn sm">This Week <i data-lucide="chevron-down"></i></button>
+              <div class="tiny-tag blue-tag">SLA / Bottleneck<br/>View Health</div>
+            </div>
+          </div>
+          <div class="kv-list flex-1">
+            <div class="kv-row">
+              <span class="kv-label">Pending Screenings</span>
+              <div class="kv-right">
+                <span class="kv-val">18</span>
+                <span class="status-tag s-risk">At Risk</span>
+              </div>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Incomplete Screenings</span>
+              <div class="kv-right">
+                <span class="kv-val">11</span>
+                <span class="status-tag s-risk">At Risk</span>
+              </div>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Flagged for Review</span>
+              <div class="kv-right">
+                <span class="kv-val">7</span>
+                <span class="status-tag s-warning">Warning</span>
+              </div>
+            </div>
+            <div class="kv-block">
+              <span class="kv-label block-lbl">Avg Turnaround Time</span>
+              <div class="kv-val lg">1.8 days</div>
+              <div class="kv-delta up">&darr; 0.3 days vs last week</div>
+            </div>
+          </div>
+          <div class="panel-ft">
+            <a href="#" class="view-link">View screening report &rarr;</a>
+          </div>
+        </section>
+
+        <!-- Col 3: Lead Source Health (Merged SLA in here based on visual) -->
+        <!-- Wait, the wireframe had 4 cols: Funnel, Screening, SLA, Source.
+             The new visual has Funnel, Screening, Source. Where did SLA go?
+             Ah! SLA/Bottleneck is a TAG inside Screening Operations!
+             And there is no SLA panel anymore.
+             Let me adjust the grid for Row 3.
+             Wait, if the grid is Funnel, Screening, Source... that's 3 panels.
+             Let's check the widths in the new visual:
+             Leasing Funnel spans roughly 60% of the screen.
+             Screening Ops is 20%.
+             Lead Source Health is 20%.
+             Okay! So Row 3 is 3 panels now! Funnel spans 2 columns, Screening 1, Source 1.
+             Wait, earlier grid was 2fr 1fr 1fr 1fr (5 parts).
+             If it's Funnel(2.5) Screening(1) Source(1) - that's possible.
+             Actually, let's keep it simple: Funnel spans col 1 & 2!
+        -->
+        <section class="panel" id="lead-source">
+          <div class="panel-hd">
+            <span class="panel-title">Lead Source Health</span>
+            <div class="panel-hd-right">
+              <button class="dd-btn sm">This Week <i data-lucide="chevron-down"></i></button>
+            </div>
+          </div>
+          <table class="src-table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th class="txt-r">Leads</th>
+                <th class="txt-r">SLA Risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Zillow</td>
+                <td class="txt-r fw6">54</td>
+                <td class="txt-r"><span class="status-tag s-healthy outline">Low</span></td>
+              </tr>
+              <tr>
+                <td>Website</td>
+                <td class="txt-r fw6">21</td>
+                <td class="txt-r"><span class="status-tag s-warning outline">Medium</span></td>
+              </tr>
+              <tr>
+                <td>Apartments.com</td>
+                <td class="txt-r fw6">15</td>
+                <td class="txt-r"><span class="status-tag s-healthy outline">Low</span></td>
+              </tr>
+              <tr>
+                <td>External Agents</td>
+                <td class="txt-r fw6">12</td>
+                <td class="txt-r"><span class="status-tag s-risk outline">High</span></td>
+              </tr>
+              <tr>
+                <td>Other / Referrals</td>
+                <td class="txt-r fw6">8</td>
+                <td class="txt-r"><span class="status-tag s-healthy outline">Low</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="panel-ft">
+            <a href="#" class="view-link">View source report &rarr;</a>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             ROW 4: WATCHLIST | MOVE-IN | EXT AGENT | RECENT
+        ══════════════════════════════════════ -->
+
+        <!-- Col 1: Property Watchlist (Spans 2 cols like Funnel) -->
+        <section class="panel watchlist-panel" id="property-watchlist">
+          <div class="panel-hd">
+            <div class="panel-hd-left">
+              <span class="panel-title">Property Watchlist</span>
+              <span class="panel-sub">/ last month</span>
+            </div>
+            <div class="panel-hd-right">
+              <div class="search-sm" id="watchlist-search-wrap">
+                <i data-lucide="search" class="search-sm-ico"></i>
+                <input type="text" id="watchlist-search" placeholder="Search Properties" />
+              </div>
+              <button class="outline-btn">Neighbourhood <i data-lucide="chevron-down"></i></button>
+              <button class="outline-btn">Columns <i data-lucide="columns-3"></i></button>
+            </div>
+          </div>
+          <div class="tbl-scroll">
+            <table class="data-table" id="watchlist-table">
+              <thead>
+                <tr>
+                  <th>Property Name</th>
+                  <th>Days On Market</th>
+                  <th>Past Tours</th>
+                  <th>Move_in_Date</th>
+                  <th>Vacancy Status</th>
+                  <th>External Agents</th>
+                  <th>Landlord Concession</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="td-name">40, Saint Botolph</div><div class="td-sub">St #4. – Back Bay</div></td>
+                  <td>6</td>
+                  <td>6</td>
+                  <td>Jan 01, 2026</td>
+                  <td><span class="vbadge vacant">Vacant</span></td>
+                  <td><label class="cb-wrap"><input type="checkbox" checked> Enable</label></td>
+                  <td>5% <i data-lucide="chevron-down" class="conc-icon"></i></td>
+                </tr>
+                <tr>
+                  <td><div class="td-name">100, Arlington</div><div class="td-sub">St #8. – Back Bay</div></td>
+                  <td>8</td>
+                  <td>8</td>
+                  <td>Jan 01, 2026</td>
+                  <td><span class="vbadge occupied">Occupied</span></td>
+                  <td><label class="cb-wrap"><input type="checkbox" checked> Enable</label></td>
+                  <td>5% <i data-lucide="chevron-down" class="conc-icon"></i></td>
+                </tr>
+                <tr>
+                  <td><div class="td-name">12, Farrington Ave</div><div class="td-sub">St #2. – Allston</div></td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>Jan 01, 2026</td>
+                  <td><span class="vbadge vacant">Vacant</span></td>
+                  <td><label class="cb-wrap"><input type="checkbox" checked> Enable</label></td>
+                  <td>5% <i data-lucide="chevron-down" class="conc-icon"></i></td>
+                </tr>
+                <tr>
+                  <td><div class="td-name">85, Phillips</div><div class="td-sub">St #5. – Beacon Hill</div></td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>Jan 01, 2026</td>
+                  <td><span class="vbadge occupied">Occupied</span></td>
+                  <td><label class="cb-wrap"><input type="checkbox" checked> Enable</label></td>
+                  <td>5% <i data-lucide="chevron-down" class="conc-icon"></i></td>
+                </tr>
+                <tr>
+                  <td><div class="td-name">126 Warren</div><div class="td-sub">St #7. – Beacon Hill</div></td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>Jan 01, 2026</td>
+                  <td><span class="vbadge occupied">Occupied</span></td>
+                  <td><label class="cb-wrap"><input type="checkbox" checked> Enable</label></td>
+                  <td>5% <i data-lucide="chevron-down" class="conc-icon"></i></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-footer-pagination">
+            <span class="pg-info">Showing 1 to 10 of 24 properties</span>
+            <div class="pg-controls">
+              <button class="pg-btn active">1</button>
+              <button class="pg-btn">2</button>
+              <button class="pg-btn">3</button>
+              <button class="pg-btn"><i data-lucide="chevron-right"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Col 2: Move-in Operations -->
+        <section class="panel" id="movein-ops">
+          <div class="panel-hd">
+            <span class="panel-title">Move-in Operations</span>
+            <div class="panel-hd-right">
+              <button class="dd-btn sm">This Week <i data-lucide="chevron-down"></i></button>
+            </div>
+          </div>
+          <div class="kv-list flex-1">
+            <div class="kv-row with-icon">
+              <i data-lucide="tent" class="row-ico text-green"></i>
+              <span class="kv-label">Upcoming Move-ins</span>
+              <span class="kv-val">6</span>
+            </div>
+            
+            <div class="kv-block-prog">
+              <div class="prog-hd">
+                <i data-lucide="clipboard-check" class="row-ico text-blue"></i>
+                <span class="kv-label">Checklist Completion</span>
+              </div>
+              <div class="prog-wrap">
+                <div class="prog-bar"><div class="prog-fill bg-blue" style="width: 72%"></div></div>
+                <span class="prog-val">72%</span>
+              </div>
+            </div>
+
+            <div class="kv-row with-icon">
+              <i data-lucide="alert-circle" class="row-ico text-red"></i>
+              <span class="kv-label">Overdue Checklists</span>
+              <span class="kv-val kv-red">2</span>
+            </div>
+            
+            <div class="kv-block-prog">
+              <div class="prog-hd">
+                <i data-lucide="layout-template" class="row-ico text-blue"></i>
+                <span class="kv-label">Affiliate Completion</span>
+              </div>
+              <div class="prog-wrap">
+                <div class="prog-bar"><div class="prog-fill bg-blue" style="width: 68%"></div></div>
+                <span class="prog-val">68%</span>
+              </div>
+            </div>
+          </div>
+          <div class="panel-ft">
+            <a href="#" class="view-link">View move-in report &rarr;</a>
+          </div>
+        </section>
+
+        <!-- Col 3: External Agent Operations -->
+        <section class="panel" id="agent-ops">
+          <div class="panel-hd">
+            <span class="panel-title">External Agent Operations</span>
+            <div class="panel-hd-right">
+              <button class="dd-btn sm">This Week <i data-lucide="chevron-down"></i></button>
+            </div>
+          </div>
+          <div class="kv-list flex-1">
+            <div class="kv-row">
+              <span class="kv-label">Pending Co-broke Approvals</span>
+              <span class="kv-val">6</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">External Showings (This Week)</span>
+              <span class="kv-val">18</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Stalled Agent Requests</span>
+              <span class="kv-val kv-red">3</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Co-broke Deals (This Month)</span>
+              <span class="kv-val">4</span>
+            </div>
+          </div>
+          <div class="panel-ft">
+            <a href="#" class="view-link">View external agent report &rarr;</a>
+          </div>
+        </section>
+        
+        <!-- Col 4: Recent Activity -->
+        <section class="panel" id="recent-activity">
+          <div class="panel-hd">
+            <span class="panel-title">Recent Activity</span>
+            <div class="panel-hd-right">
+              <button class="dd-btn sm">All Activity <i data-lucide="chevron-down"></i></button>
+            </div>
+          </div>
+          <div class="activity-feed flex-1">
+            <div class="act-row">
+              <div class="act-ico-wrap bg-blue-subtle"><i data-lucide="file-text" class="text-blue"></i></div>
+              <div class="act-content">
+                <span class="act-event">New application submitted for</span><br/>123 Ocean View Drive
+              </div>
+              <div class="act-time">10m ago</div>
+            </div>
+            <div class="act-row">
+              <div class="act-ico-wrap bg-green-subtle"><i data-lucide="file-signature" class="text-green"></i></div>
+              <div class="act-content">
+                <span class="act-event">Lease executed for 40 Saint Botolph St #4</span><br/><span class="act-sub">Rent: $2,450 • Move-in: May 16, 2025</span>
+              </div>
+              <div class="act-time">45m ago</div>
+            </div>
+            <div class="act-row">
+              <div class="act-ico-wrap bg-purple-subtle"><i data-lucide="user-check" class="text-purple"></i></div>
+              <div class="act-content">
+                <span class="act-event">Screening completed for application #APP-2147</span><br/><span class="act-sub">Applicant: Michael Chen</span>
+              </div>
+              <div class="act-time">1h ago</div>
+            </div>
+            <div class="act-row">
+              <div class="act-ico-wrap bg-amber-subtle"><i data-lucide="shield-check" class="text-amber"></i></div>
+              <div class="act-content">
+                <span class="act-event">External agent request approved for</span><br/>123 Ocean View Drive
+              </div>
+              <div class="act-time">2h ago</div>
+            </div>
+            <div class="act-row">
+              <div class="act-ico-wrap bg-red-subtle"><i data-lucide="calendar-x" class="text-red"></i></div>
+              <div class="act-content">
+                <span class="act-event">Move-in checklist overdue for</span><br/>12 Farrington Ave<br/><span class="act-sub">Due: May 10, 2025</span>
+              </div>
+              <div class="act-time">3h ago</div>
+            </div>
+          </div>
+          <div class="panel-ft">
+            <a href="#" class="view-link">View all activity &rarr;</a>
+          </div>
+        </section>
+
+      </div> <!-- /main-grid -->
+        </div> <!-- /tab-overview -->
+
+        <!-- TAB 2: PROPERTIES -->
+        <div id="tab-properties" class="tab-pane active">
+          <!-- PROPERTIES SEARCH HEADER -->
+          <div class="prop-search-bar">
+            <div class="tb-search" style="flex: 1; min-width: 250px; max-width: 400px;">
+              <i data-lucide="search" class="search-ico"></i>
+              <input type="text" placeholder="Search properties..." id="prop-search-input" />
+            </div>
+            <div class="dd-btn">
+              All Properties <i data-lucide="chevron-down"></i>
+            </div>
+          </div>
+
+          <!-- PROPERTIES GRID (TIER 1 - 5) -->
+          <div class="prop-grid">
+            
+            <!-- TIER 1: PROPERTY HERO CARD (Control Surface) -->
+            <div class="hero-wrapper">
+              <button class="nav-arrow"><i data-lucide="chevron-left"></i></button>
+              
+              <div class="hero-card panel">
+                <div class="hc-left">
+                  <div class="hc-img">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80" alt="Building exterior" />
+                  </div>
+                  <div class="hc-details">
+                    <h1 class="hc-title">123 Ocean View Drive</h1>
+                    <p class="hc-addr">Back Bay, Boston, MA 02116</p>
+                    <div class="hc-specs">
+                      <span class="hc-spec"><i data-lucide="home"></i> 250 Units</span>
+                      <span class="hc-spec"><i data-lucide="bed"></i> 1 & 2 Bed</span>
+                      <span class="hc-spec"><i data-lucide="building"></i> Mid-Rise</span>
+                      <span class="hc-spec"><i data-lucide="calendar"></i> Built 2018</span>
+                    </div>
+                    <div class="hc-tags">
+                      <span class="status-tag s-healthy">On Market</span>
+                      <span class="status-tag s-blue">92% Occupied</span>
+                      <span class="status-tag s-purple">A Grade</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="hc-right">
+                  <div class="hc-contacts">
+                    <div class="hcc-row">
+                      <span class="hcc-lbl">Property Owner</span>
+                      <a href="#" class="hcc-val">Aditya Khandelwal</a>
+                      <button class="ico-btn-outline"><i data-lucide="mail"></i></button>
+                    </div>
+                    <div class="hcc-row">
+                      <span class="hcc-lbl">Property Manager</span>
+                      <a href="#" class="hcc-val">Aditya Khandelwal</a>
+                      <button class="ico-btn-outline"><i data-lucide="mail"></i></button>
+                    </div>
+                    <div class="hcc-row">
+                      <span class="hcc-lbl">Leasing Team</span>
+                      <a href="#" class="hcc-val">Back Bay Team</a>
+                      <button class="ico-btn-outline"><i data-lucide="mail"></i></button>
+                    </div>
+                  </div>
+                  <button class="btn-primary">
+                    <i data-lucide="share"></i> Share <i data-lucide="chevron-down" class="ico-sm"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button class="nav-arrow"><i data-lucide="chevron-right"></i></button>
+            </div>
+
+            <!-- TIER 2: CONSOLIDATED KPI METRICS -->
+            <section class="panel" id="properties-kpi-snapshot" style="margin-bottom: 24px;">
+              <div class="panel-hd">
+                <div class="panel-hd-left">
+                  <span class="panel-title">Properties Performance</span>
+                  <span class="panel-sub">Key metrics across all properties</span>
+                </div>
+                <div class="panel-hd-right">
+                  <div class="toggle-grp">
+                    <button class="tgl active">WoW</button>
+                    <button class="tgl">MoM</button>
+                    <button class="tgl">YoY</button>
+                  </div>
+                </div>
+              </div>
+              <div class="kpi-consolidated">
+                <div class="kpi-box">
+                  <div class="kpi-box-ico text-blue"><i data-lucide="pie-chart"></i></div>
+                  <div class="kpi-box-title">Occupancy Rate</div>
+                  <div class="kpi-box-val">92%</div>
+                  <div class="kpi-box-delta up">&uarr; 3%</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-box-ico text-blue"><i data-lucide="building"></i></div>
+                  <div class="kpi-box-title">Vacant Units</div>
+                  <div class="kpi-box-val">20</div>
+                  <div class="kpi-box-delta dn">&darr; 4</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-box-ico text-blue"><i data-lucide="activity"></i></div>
+                  <div class="kpi-box-title">Lead Velocity</div>
+                  <div class="kpi-box-val">148</div>
+                  <div class="kpi-box-delta up">&uarr; 18%</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-box-ico text-green"><i data-lucide="shield-check"></i></div>
+                  <div class="kpi-box-title">Screening Health</div>
+                  <div class="kpi-box-val text-green">Healthy</div>
+                  <div class="kpi-box-delta">1.8d avg turnaround</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-box-ico text-blue"><i data-lucide="percent"></i></div>
+                  <div class="kpi-box-title">Active Concessions</div>
+                  <div class="kpi-box-val">12</div>
+                  <div class="kpi-box-delta">$18,450 value</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-box-ico text-blue"><i data-lucide="users"></i></div>
+                  <div class="kpi-box-title">Active Sublets</div>
+                  <div class="kpi-box-val">8</div>
+                  <div class="kpi-box-delta up">&uarr; 2</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-box-ico text-blue"><i data-lucide="briefcase"></i></div>
+                  <div class="kpi-box-title">Ext. Contribution</div>
+                  <div class="kpi-box-val">24%</div>
+                  <div class="kpi-box-delta up">&uarr; 5%</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TIER 3: PROPERTY INTELLIGENCE MATRIX -->
+            <div class="panel matrix-panel">
+              <div class="panel-hd matrix-hd">
+                <div class="panel-hd-left">
+                  <span class="panel-title">Property Intelligence Matrix <i data-lucide="info" class="ico-sm text-t3" style="margin-left: 4px;"></i></span>
+                </div>
+                <div class="panel-hd-right">
+                  <button class="outline-btn"><i data-lucide="columns"></i> Columns <i data-lucide="chevron-down" class="ico-sm"></i></button>
+                  <button class="outline-btn"><i data-lucide="download"></i> Export <i data-lucide="chevron-down" class="ico-sm"></i></button>
+                </div>
+              </div>
+              
+              <div class="matrix-scroll">
+                <table class="matrix-table">
+                  <thead>
+                    <tr>
+                      <th>Property</th>
+                      <th>Days on Market <i data-lucide="arrow-up-down" class="sort-ico"></i></th>
+                      <th>Lead Velocity<br/><span>Leads / Unit</span></th>
+                      <th>Showings<br/><span>This Month</span></th>
+                      <th>Screening<br/><span>Risk</span></th>
+                      <th>External Agents<br/><span>Leads %</span></th>
+                      <th>Concessions<br/><span>Active / Value</span></th>
+                      <th>Sublets<br/><span>Active</span></th>
+                      <th>Vacancy<br/><span>Rate</span></th>
+                      <th>Syndication</th>
+                      <th>Health</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Row 1 -->
+                    <tr>
+                      <td><div class="prop-name">123 Ocean View Drive</div><div class="prop-sub">Back Bay</div></td>
+                      <td>18</td>
+                      <td><div class="dual-val"><span class="dv-main">0.62</span><span class="dv-sub up"><i data-lucide="arrow-up"></i> 12%</span></div></td>
+                      <td><div class="dual-val"><span class="dv-main">64</span><span class="dv-sub up"><i data-lucide="arrow-up"></i> 8%</span></div></td>
+                      <td><span class="status-tag s-healthy">Low</span></td>
+                      <td>28%</td>
+                      <td>3 / $4,200</td>
+                      <td>5</td>
+                      <td>8%</td>
+                      <td><span class="pct-green">100%</span></td>
+                      <td><span class="status-tag s-healthy">Healthy</span></td>
+                    </tr>
+                    <!-- Row 2 -->
+                    <tr>
+                      <td><div class="prop-name">456 Beacon Street</div><div class="prop-sub">Back Bay</div></td>
+                      <td>22</td>
+                      <td><div class="dual-val"><span class="dv-main">0.48</span><span class="dv-sub dn"><i data-lucide="arrow-down"></i> 4%</span></div></td>
+                      <td><div class="dual-val"><span class="dv-main">48</span><span class="dv-sub dn"><i data-lucide="arrow-down"></i> 6%</span></div></td>
+                      <td><span class="status-tag s-warning">Medium</span></td>
+                      <td>16%</td>
+                      <td>2 / $2,800</td>
+                      <td>2</td>
+                      <td>12%</td>
+                      <td><span class="pct-amber">86%</span></td>
+                      <td><span class="status-tag s-warning">Watch</span></td>
+                    </tr>
+                    <!-- Row 3 -->
+                    <tr>
+                      <td><div class="prop-name">789 Huntington Ave</div><div class="prop-sub">Fenway</div></td>
+                      <td>35</td>
+                      <td><div class="dual-val"><span class="dv-main">0.31</span><span class="dv-sub dn"><i data-lucide="arrow-down"></i> 10%</span></div></td>
+                      <td><div class="dual-val"><span class="dv-main">32</span><span class="dv-sub dn"><i data-lucide="arrow-down"></i> 12%</span></div></td>
+                      <td><span class="status-tag s-risk">High</span></td>
+                      <td>11%</td>
+                      <td>4 / $6,900</td>
+                      <td>3</td>
+                      <td>18%</td>
+                      <td><span class="pct-red">70%</span></td>
+                      <td><span class="status-tag s-risk">At Risk</span></td>
+                    </tr>
+                    <!-- Row 4 -->
+                    <tr>
+                      <td><div class="prop-name">321 Commonwealth Ave</div><div class="prop-sub">Allston</div></td>
+                      <td>12</td>
+                      <td><div class="dual-val"><span class="dv-main">0.71</span><span class="dv-sub up"><i data-lucide="arrow-up"></i> 15%</span></div></td>
+                      <td><div class="dual-val"><span class="dv-main">72</span><span class="dv-sub up"><i data-lucide="arrow-up"></i> 10%</span></div></td>
+                      <td><span class="status-tag s-healthy">Low</span></td>
+                      <td>30%</td>
+                      <td>1 / $1,500</td>
+                      <td>1</td>
+                      <td>5%</td>
+                      <td><span class="pct-green">100%</span></td>
+                      <td><span class="status-tag s-healthy">Healthy</span></td>
+                    </tr>
+                    <!-- Row 5 -->
+                    <tr>
+                      <td><div class="prop-name">654 Tremont Street</div><div class="prop-sub">South End</div></td>
+                      <td>28</td>
+                      <td><div class="dual-val"><span class="dv-main">0.36</span><span class="dv-sub dn"><i data-lucide="arrow-down"></i> 5%</span></div></td>
+                      <td><div class="dual-val"><span class="dv-main">28</span><span class="dv-sub dn"><i data-lucide="arrow-down"></i> 9%</span></div></td>
+                      <td><span class="status-tag s-warning">Medium</span></td>
+                      <td>20%</td>
+                      <td>2 / $3,050</td>
+                      <td>4</td>
+                      <td>15%</td>
+                      <td><span class="pct-green">90%</span></td>
+                      <td><span class="status-tag s-warning">Watch</span></td>
+                    </tr>
+                    <!-- Row 6 -->
+                    <tr>
+                      <td><div class="prop-name">987 Washington St</div><div class="prop-sub">South End</div></td>
+                      <td>7</td>
+                      <td><div class="dual-val"><span class="dv-main">0.92</span><span class="dv-sub up"><i data-lucide="arrow-up"></i> 22%</span></div></td>
+                      <td><div class="dual-val"><span class="dv-main">88</span><span class="dv-sub up"><i data-lucide="arrow-up"></i> 18%</span></div></td>
+                      <td><span class="status-tag s-healthy">Low</span></td>
+                      <td>35%</td>
+                      <td>0 / $0</td>
+                      <td>0</td>
+                      <td>3%</td>
+                      <td><span class="pct-green">100%</span></td>
+                      <td><span class="status-tag s-healthy">Healthy</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="matrix-ft">
+                <span class="mft-info">Showing 1 to 6 of 24 properties</span>
+                <div class="pg-controls">
+                  <button class="pg-btn active">1</button>
+                  <button class="pg-btn">2</button>
+                  <button class="pg-btn">3</button>
+                  <span class="pg-dots">...</span>
+                  <button class="pg-btn">4</button>
+                  <button class="pg-btn"><i data-lucide="chevron-right"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TIER 4: OPERATIONAL INTELLIGENCE LAYERS -->
+            <div class="ops-layers">
+              
+              <!-- COLUMN 1: Lead & Showing Ops -->
+              <div class="ops-col">
+                <div class="panel">
+                  <div class="panel-hd"><span class="panel-title">Lead & Syndication Health <i data-lucide="info" class="ico-sm text-t3"></i></span> <div class="ph-actions"><select class="card-filter"><option>WoW</option><option selected>MoM</option><option>YoY</option></select> <a href="#" class="view-link">View Details</a></div></div>
+                  <div class="ops-body">
+                    <div class="donut-wrap">
+                      <div class="donut-chart" style="background: conic-gradient(var(--blue) 0% 38%, var(--green) 38% 64%, var(--purple) 64% 82%, var(--amber) 82% 92%, var(--red) 92% 100%);">
+                        <div class="donut-inner">
+                          <span class="d-val">1,248</span>
+                          <span class="d-sub">Total Leads</span>
+                        </div>
+                      </div>
+                      <div class="donut-legend">
+                        <div class="dl-item"><span class="d-dot" style="background:var(--blue)"></span> Zillow <span class="dl-pct">38% (474)</span></div>
+                        <div class="dl-item"><span class="d-dot" style="background:var(--green)"></span> Apartments.com <span class="dl-pct">26% (324)</span></div>
+                        <div class="dl-item"><span class="d-dot" style="background:var(--purple)"></span> Website <span class="dl-pct">18% (224)</span></div>
+                        <div class="dl-item"><span class="d-dot" style="background:var(--amber)"></span> Referrals <span class="dl-pct">10% (125)</span></div>
+                        <div class="dl-item"><span class="d-dot" style="background:var(--red)"></span> External Agents <span class="dl-pct">8% (101)</span></div>
+                      </div>
+                    </div>
+                    <div class="ops-sub-metrics">
+                      <div class="osm-item">
+                        <span class="osm-lbl">Unsynced Properties</span>
+                        <span class="osm-val">6</span>
+                        <span class="osm-delta dn"><i data-lucide="arrow-down"></i> 2</span>
+                      </div>
+                      <div class="osm-item">
+                        <span class="osm-lbl">Lead Response Time</span>
+                        <span class="osm-val">1.6h</span>
+                        <span class="osm-delta dn"><i data-lucide="arrow-down"></i> 0.4h</span>
+                      </div>
+                      <div class="osm-item">
+                        <span class="osm-lbl">Listing Completeness</span>
+                        <span class="osm-val">92%</span>
+                        <span class="osm-delta up"><i data-lucide="arrow-up"></i> 5%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-hd"><span class="panel-title">Showing Operations Health <i data-lucide="info" class="ico-sm text-t3"></i></span> <div class="ph-actions"><select class="card-filter"><option>WoW</option><option selected>MoM</option><option>YoY</option></select> <a href="#" class="view-link">View Details</a></div></div>
+                  <div class="ops-body">
+                    <div class="ops-grid-2x2">
+                      <div class="og-item">
+                        <div class="og-ico text-blue"><i data-lucide="calendar-check"></i></div>
+                        <div class="og-content"><span class="og-lbl">Pending Confirmations</span><span class="og-val">32</span><span class="og-delta up"><i data-lucide="arrow-up"></i> 6</span></div>
+                      </div>
+                      <div class="og-item">
+                        <div class="og-ico text-red"><i data-lucide="calendar-x"></i></div>
+                        <div class="og-content"><span class="og-lbl">No-Show</span><span class="og-val">12%</span><span class="og-delta dn"><i data-lucide="arrow-down"></i> 2%</span></div>
+                      </div>
+                      <div class="og-item">
+                        <div class="og-ico text-amber"><i data-lucide="calendar-sync"></i></div>
+                        <div class="og-content"><span class="og-lbl">Reschedule Rate</span><span class="og-val">18%</span><span class="og-delta up"><i data-lucide="arrow-up"></i> 3%</span></div>
+                      </div>
+                      <div class="og-item">
+                        <div class="og-ico text-amber"><i data-lucide="clock"></i></div>
+                        <div class="og-content"><span class="og-lbl">Avg Scheduling Delay</span><span class="og-val">1.4d</span><span class="og-delta dn"><i data-lucide="arrow-down"></i> 0.2d</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COLUMN 2: Screening & External Agents -->
+              <div class="ops-col">
+                <div class="panel">
+                  <div class="panel-hd"><span class="panel-title">Screening & AI Application Review</span> <div class="ph-actions"><select class="card-filter"><option>WoW</option><option selected>MoM</option><option>YoY</option></select> <a href="#" class="view-link">View Details</a></div></div>
+                  <div class="ops-body">
+                    <div class="ops-sub-metrics border-b">
+                      <div class="osm-item"><span class="osm-lbl">Pending Screenings</span><span class="osm-val">42</span><span class="osm-delta dn"><i data-lucide="arrow-down"></i> 8</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Incomplete</span><span class="osm-val">16</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 3</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Avg Turnaround Time</span><span class="osm-val">1.8d</span><span class="osm-delta dn"><i data-lucide="arrow-down"></i> 0.3d</span></div>
+                    </div>
+                    <div class="ops-ai-score mt-16">
+                      <span class="ai-score-title">AI Application Scoring</span>
+                      <div class="ops-sub-metrics no-border mt-8">
+                        <div class="osm-item"><span class="osm-lbl">Applications Scored</span><span class="osm-val">186</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 14%</span></div>
+                        <div class="osm-item"><span class="osm-lbl">Flagged (High Risk)</span><span class="osm-val">24</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 5%</span></div>
+                        <div class="osm-item"><span class="osm-lbl">Pending Review</span><span class="osm-val">18</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 10%</span></div>
+                        <div class="osm-item"><span class="osm-lbl">Manual Overrides</span><span class="osm-val">7%</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 2%</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-hd"><span class="panel-title">External Agent Contribution <i data-lucide="info" class="ico-sm text-t3"></i></span> <div class="ph-actions"><select class="card-filter"><option>WoW</option><option selected>MoM</option><option>YoY</option></select> <a href="#" class="view-link">View Details</a></div></div>
+                  <div class="ops-body">
+                    <div class="ops-sub-metrics border-b">
+                      <div class="osm-item"><span class="osm-lbl">External Leads %</span><span class="osm-val">24%</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 5%</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Co-broke Showings</span><span class="osm-val">162</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 18%</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Co-broke Deals</span><span class="osm-val">28</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 12%</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Approvals Needed</span><span class="osm-val">14</span><span class="osm-delta dn"><i data-lucide="arrow-down"></i> 3</span></div>
+                    </div>
+                    <div class="ops-brk-table mt-16">
+                      <span class="brk-title">Top Contributing Brokerages</span>
+                      <table class="src-table mt-8">
+                        <thead><tr><th>Brokerage</th><th>Leads</th><th>Showings</th><th>Deals</th><th>Conversion</th></tr></thead>
+                        <tbody>
+                          <tr><td>Redfin Partners</td><td>96</td><td>48</td><td>9</td><td>18.8%</td></tr>
+                          <tr><td>Compass RE</td><td>72</td><td>38</td><td>7</td><td>18.4%</td></tr>
+                          <tr><td>eXp Realty</td><td>54</td><td>28</td><td>5</td><td>17.9%</td></tr>
+                          <tr><td>Keller Williams</td><td>42</td><td>22</td><td>4</td><td>18.2%</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COLUMN 3: AI Qual & Concessions -->
+              <div class="ops-col">
+                <div class="panel">
+                  <div class="panel-hd"><span class="panel-title">AI Lead Qualification <i data-lucide="info" class="ico-sm text-t3"></i></span> <div class="ph-actions"><select class="card-filter"><option>WoW</option><option selected>MoM</option><option>YoY</option></select> <a href="#" class="view-link">View Details</a></div></div>
+                  <div class="ops-body flex-row-center">
+                    <div class="qual-list">
+                      <div class="ql-item"><i data-lucide="zap" class="text-green"></i> <span class="ql-lbl">High-Intent Leads</span> <span class="ql-val">12%</span></div>
+                      <div class="ql-item"><i data-lucide="check-circle" class="text-blue"></i> <span class="ql-lbl">Qualified Leads</span> <span class="ql-val">312</span></div>
+                      <div class="ql-item"><i data-lucide="clock" class="text-amber"></i> <span class="ql-lbl">Needs Follow-up</span> <span class="ql-val">6%</span></div>
+                      <div class="ql-item"><i data-lucide="inbox" class="text-amber"></i> <span class="ql-lbl">Unassigned Qualified</span> <span class="ql-val">24</span></div>
+                    </div>
+                    <div class="gauge-wrap">
+                      <div class="gauge-circle">
+                        <span class="g-val">78%</span>
+                        <span class="g-lbl">AI Qualification Accuracy</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-hd"><span class="panel-title">Concessions & Sublets <i data-lucide="info" class="ico-sm text-t3"></i></span><div class="ph-actions"><select class="card-filter"><option>WoW</option><option selected>MoM</option><option>YoY</option></select></div></div>
+                  <div class="ops-body">
+                    <span class="sec-title">Active Concessions</span>
+                    <div class="ops-sub-metrics no-border">
+                      <div class="osm-item"><span class="osm-lbl">Total Active</span><span class="osm-val">12</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Total Value</span><span class="osm-val">$18,450</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Avg / Unit</span><span class="osm-val">$184</span></div>
+                    </div>
+                    <span class="sec-title mt-16">Concession Distribution</span>
+                    <div class="hbar-wrap">
+                      <div class="hbar-row"><span class="hbl">1 Month Free</span><div class="hb-bg"><div class="hb-fill" style="width: 50%;"></div></div><span class="hbv">6 (50%)</span></div>
+                      <div class="hbar-row"><span class="hbl">2 Months Free</span><div class="hb-bg"><div class="hb-fill" style="width: 25%;"></div></div><span class="hbv">3 (25%)</span></div>
+                      <div class="hbar-row"><span class="hbl">Reduced Rent</span><div class="hb-bg"><div class="hb-fill" style="width: 17%;"></div></div><span class="hbv">2 (17%)</span></div>
+                      <div class="hbar-row"><span class="hbl">Other</span><div class="hb-bg"><div class="hb-fill" style="width: 8%;"></div></div><span class="hbv">1 (8%)</span></div>
+                    </div>
+
+                    <span class="sec-title mt-24">Sublet Overview</span>
+                    <div class="ops-sub-metrics no-border">
+                      <div class="osm-item"><span class="osm-lbl">Active Sublets</span><span class="osm-val">8</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 2</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Pending Approvals</span><span class="osm-val">5</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 1</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Sublet Applications</span><span class="osm-val">14</span><span class="osm-delta up"><i data-lucide="arrow-up"></i> 3</span></div>
+                      <div class="osm-item"><span class="osm-lbl">Sublet Showings</span><span class="osm-val">9</span><span class="osm-delta dn"><i data-lucide="arrow-down"></i> 2</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div> <!-- /ops-layers -->
+
+            <!-- TIER 5: OPERATIONAL PROPERTY INSIGHTS -->
+            <div class="panel-hd" style="padding: 8px 0; background:transparent;"><span class="panel-title text-t2" style="font-size:14px;">Operational Property Insights</span><a href="#" class="view-link">View All Insights</a></div>
+            <div class="insights-row">
+              <div class="insight-card">
+                <div class="isc-hd"><span class="isc-ico isc-amber"><i data-lucide="home"></i></span> High Vacancy Risk</div>
+                <p class="isc-txt">789 Huntington Ave has highest vacancy risk at 18%. Consider pricing or concession adjustment.</p>
+                <a href="#" class="isc-link">View Property &rarr;</a>
+              </div>
+              <div class="insight-card">
+                <div class="isc-hd"><span class="isc-ico isc-red"><i data-lucide="file-text"></i></span> Syndication Gap</div>
+                <p class="isc-txt">6 properties have incomplete syndication. Completing could increase leads by ~18%.</p>
+                <a href="#" class="isc-link">View Properties &rarr;</a>
+              </div>
+              <div class="insight-card">
+                <div class="isc-hd"><span class="isc-ico isc-blue"><i data-lucide="clock"></i></span> Screening Bottleneck</div>
+                <p class="isc-txt">Average screening time increased 1.2 days across 3 properties.</p>
+                <a href="#" class="isc-link">View Screenings &rarr;</a>
+              </div>
+              <div class="insight-card">
+                <div class="isc-hd"><span class="isc-ico isc-green"><i data-lucide="trending-up"></i></span> Strong Performer</div>
+                <p class="isc-txt">123 Ocean View Drive leads in lead velocity and conversion. Keep current strategy.</p>
+                <a href="#" class="isc-link">View Property &rarr;</a>
+              </div>
+              <div class="insight-card">
+                <div class="isc-hd"><span class="isc-ico isc-teal"><i data-lucide="users"></i></span> External Opportunity</div>
+                <p class="isc-txt">External agent conversion is 18% higher than direct leads.</p>
+                <a href="#" class="isc-link">View Agents &rarr;</a>
+              </div>
+            </div>
+
+          </div>
+
+        </div> <!-- /tab-properties -->
+
+        <!-- ===================================================================
+             TAB 3: TEAM OPERATIONS
+        ==================================================================== -->
+        <div id="tab-team" class="tab-pane">
+          
+          <div class="team-grid">
+            <div style="font-size: 10px; font-weight: 700; color: var(--t3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: -12px; margin-top: 8px;">TEAM OPERATIONS OVERVIEW</div>
+            
+            <!-- SECTION 1: TEAM OPERATIONS KPI ROW -->
+            <div class="t-row t-kpi-row">
+              <div class="t-kpi-card primary">
+                <div class="kpi-hdr">
+                  <div class="kpi-ico"><i data-lucide="users"></i></div>
+                  <span>Active Leads Assigned</span>
+                </div>
+                <div class="kpi-val">1,248</div>
+                <div class="kpi-trend up">&uarr; 18% <span class="trend-lbl">vs last month</span></div>
+              </div>
+              <div class="t-kpi-card primary">
+                <div class="kpi-hdr">
+                  <div class="kpi-ico"><i data-lucide="clock"></i></div>
+                  <span>Lead Response SLA</span>
+                </div>
+                <div class="kpi-val">68% <span class="val-sub">within 1 hr</span></div>
+                <div class="kpi-trend dn">&darr; 6% <span class="trend-lbl">vs last month</span></div>
+              </div>
+              <div class="t-kpi-card primary">
+                <div class="kpi-hdr">
+                  <div class="kpi-ico"><i data-lucide="calendar-check"></i></div>
+                  <span>Showings Confirmed</span>
+                </div>
+                <div class="kpi-val">856</div>
+                <div class="kpi-trend up">&uarr; 14% <span class="trend-lbl">vs last month</span></div>
+              </div>
+              <div class="t-kpi-card primary">
+                <div class="kpi-hdr">
+                  <div class="kpi-ico"><i data-lucide="file-check"></i></div>
+                  <span>Applications Reviewed</span>
+                </div>
+                <div class="kpi-val">612</div>
+                <div class="kpi-trend up">&uarr; 12% <span class="trend-lbl">vs last month</span></div>
+              </div>
+              
+              <div class="t-kpi-card secondary">
+                <div class="kpi-hdr">
+                  <div class="kpi-ico"><i data-lucide="key"></i></div>
+                  <span>Leases Closed</span>
+                </div>
+                <div class="kpi-val">198</div>
+                <div class="kpi-trend up">&uarr; 10% <span class="trend-lbl">vs last month</span></div>
+              </div>
+              <div class="t-kpi-card secondary">
+                <div class="kpi-hdr">
+                  <div class="kpi-ico"><i data-lucide="sparkles"></i></div>
+                  <span>AI-Assisted Decisions</span>
+                </div>
+                <div class="kpi-val">312</div>
+                <div class="kpi-trend up">&uarr; 22% <span class="trend-lbl">this month</span></div>
+              </div>
+              <div class="t-kpi-card secondary">
+                <div class="kpi-hdr">
+                  <div class="kpi-ico"><i data-lucide="network"></i></div>
+                  <span>External Contribution</span>
+                </div>
+                <div class="kpi-val">24%</div>
+                <div class="kpi-trend up">&uarr; 6% <span class="trend-lbl">vs last month</span></div>
+              </div>
+            </div>
+
+            <!-- SECTION 2 & 3: HERO FUNNEL & SLA HEALTH -->
+            <div class="t-row">
+              <div class="t-panel funnel-panel">
+                <div class="panel-hd">
+                  <span class="panel-title">Team Leasing Funnel <i data-lucide="info" class="ico-sm text-t3"></i></span>
+                  <div class="ph-actions" style="gap: 16px; align-items: center;">
+                    <div style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:var(--t2);">
+                      <div class="sla-dot bg-green" style="margin:0; width:6px; height:6px;"></div> Positive Flow
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:var(--t2);">
+                      <div class="sla-dot bg-red" style="margin:0; width:6px; height:6px;"></div> Negative / Stalled
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:500; color:var(--t2); margin-left:8px;">
+                      View by <select class="card-filter"><option>Team</option></select>
+                    </div>
+                    <select class="card-filter"><option>This Month</option></select>
+                  </div>
+                </div>
+                <div class="funnel-hero">
+                  <div class="funnel-track primary-flow">
+                    <div class="f-node primary">
+                      <div class="fn-lbl">Lead<br>Assigned</div>
+                      <div class="fn-val">1,248</div>
+                      <div class="fn-pct">100%</div>
+                    </div>
+                    <div class="f-arrow"><i data-lucide="chevron-right" class="enhanced-arrow"></i></div>
+                    <div class="f-node primary">
+                      <div class="fn-lbl">Lead<br>Contacted</div>
+                      <div class="fn-val">1,032</div>
+                      <div class="fn-pct">82.7%</div>
+                    </div>
+                    <div class="f-arrow"><i data-lucide="chevron-right" class="enhanced-arrow"></i></div>
+                    <div class="f-node primary">
+                      <div class="fn-lbl">Showing<br>Confirmed</div>
+                      <div class="fn-val">856</div>
+                      <div class="fn-pct">69.0%</div>
+                    </div>
+                    <div class="f-arrow"><i data-lucide="chevron-right" class="enhanced-arrow"></i></div>
+                    <div class="f-node primary">
+                      <div class="fn-lbl">Application<br>Started</div>
+                      <div class="fn-val">612</div>
+                      <div class="fn-pct">49.0%</div>
+                    </div>
+                    <div class="f-arrow"><i data-lucide="chevron-right" class="enhanced-arrow"></i></div>
+                    <div class="f-node primary">
+                      <div class="fn-lbl">Application<br>Reviewed</div>
+                      <div class="fn-val">498</div>
+                      <div class="fn-pct">39.9%</div>
+                    </div>
+                    <div class="f-arrow"><i data-lucide="chevron-right" class="enhanced-arrow"></i></div>
+                    <div class="f-node primary">
+                      <div class="fn-lbl">Approved</div>
+                      <div class="fn-val">312</div>
+                      <div class="fn-pct">25.0%</div>
+                    </div>
+                    <div class="f-arrow"><i data-lucide="chevron-right" class="enhanced-arrow"></i></div>
+                    <div class="f-node primary">
+                      <div class="fn-lbl">Lease<br>Closed</div>
+                      <div class="fn-val">198</div>
+                      <div class="fn-pct">15.9%</div>
+                    </div>
+                  </div>
+                  
+                  <div class="funnel-track stalled-flow">
+                    <div class="f-spacer"></div>
+                    <div class="f-branch-arrow"><i data-lucide="corner-right-down"></i></div>
+                    <div class="f-node stuck">
+                      <div class="fn-lbl">No Response</div>
+                      <div class="fn-val">216</div>
+                      <div class="fn-pct danger">17.3%</div>
+                    </div>
+                    <div class="f-branch-arrow"><i data-lucide="corner-right-down"></i></div>
+                    <div class="f-node stuck">
+                      <div class="fn-lbl">No Show / Cancelled</div>
+                      <div class="fn-val">176</div>
+                      <div class="fn-pct danger">13.7%</div>
+                    </div>
+                    <div class="f-branch-arrow"><i data-lucide="corner-right-down"></i></div>
+                    <div class="f-node stuck">
+                      <div class="fn-lbl">No Application Started</div>
+                      <div class="fn-val">244</div>
+                      <div class="fn-pct danger">20.0%</div>
+                    </div>
+                    <div class="f-branch-arrow"><i data-lucide="corner-right-down"></i></div>
+                    <div class="f-node stuck">
+                      <div class="fn-lbl">Incomplete / Withdrawn</div>
+                      <div class="fn-val">114</div>
+                      <div class="fn-pct danger">9.1%</div>
+                    </div>
+                    <div class="f-branch-arrow"><i data-lucide="corner-right-down"></i></div>
+                    <div class="f-node stuck">
+                      <div class="fn-lbl">Declined</div>
+                      <div class="fn-val">186</div>
+                      <div class="fn-pct danger">14.9%</div>
+                    </div>
+                    <div class="f-branch-arrow"><i data-lucide="corner-right-down"></i></div>
+                    <div class="f-node stuck">
+                      <div class="fn-lbl">Lease Not Sent</div>
+                      <div class="fn-val">114</div>
+                      <div class="fn-pct danger">9.1%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              
+            </div>
+
+            <!-- SECTIONS 4-7: FOUR-GRID INTERVENTION PANELS -->
+            <div class="t-row t-quad-row">
+              <div class="t-panel">
+                <div class="panel-hd">
+                  <span class="panel-title">Follow-up Health <i data-lucide="info" class="ico-sm text-t3"></i></span>
+                </div>
+                <div class="list-body">
+                  <div class="lh-row interactive"><div class="lh-ico text-blue"><i data-lucide="inbox"></i></div><span class="lh-lbl">Leads Untouched (>24 hrs)</span><span class="lh-val">84</span><span class="lh-trend up text-red">&uarr; 12%</span></div>
+                  <div class="lh-row interactive"><div class="lh-ico text-blue"><i data-lucide="clock"></i></div><span class="lh-lbl">Leads Due for Follow-up</span><span class="lh-val">156</span><span class="lh-trend up text-red">&uarr; 8%</span></div>
+                  <div class="lh-row interactive"><div class="lh-ico text-blue"><i data-lucide="alert-circle"></i></div><span class="lh-lbl">Overdue Follow-ups</span><span class="lh-val">62</span><span class="lh-trend up text-red">&uarr; 15%</span></div>
+                  <div class="lh-row interactive"><div class="lh-ico text-blue"><i data-lucide="phone-call"></i></div><span class="lh-lbl">Pending Callbacks</span><span class="lh-val">48</span><span class="lh-trend dn text-green">&darr; 10%</span></div>
+                </div>
+              </div>
+              <div class="t-panel">
+                <div class="panel-hd">
+                  <span class="panel-title">Assignment & Workload <i data-lucide="info" class="ico-sm text-t3"></i></span>
+                </div>
+                <div class="list-body">
+                  <div class="lh-row interactive"><div class="lh-ico text-t3"><i data-lucide="user-minus"></i></div><span class="lh-lbl">Unassigned Leads</span><span class="lh-val">38</span><span class="lh-trend up text-red">&uarr; 20%</span></div>
+                  <div class="lh-row interactive"><div class="lh-ico text-t3"><i data-lucide="hourglass"></i></div><span class="lh-lbl">Assignment Aging (avg)</span><span class="lh-val">6.2 hrs</span><span class="lh-trend up text-red">&uarr; 1.3 hrs</span></div>
+                  <div class="lh-row interactive"><div class="lh-ico text-t3"><i data-lucide="users"></i></div><span class="lh-lbl">Overloaded Agents</span><span class="lh-val">5</span><span class="lh-trend up text-red">&uarr; 2</span></div>
+                  <div class="lh-row interactive"><div class="lh-ico text-t3"><i data-lucide="smile"></i></div><span class="lh-lbl">Underutilized Agents</span><span class="lh-val">3</span><span class="lh-trend dn text-green">&darr; 1</span></div>
+                </div>
+              </div>
+              <div class="t-panel">
+                <div class="panel-hd">
+                  <span class="panel-title">Showing Operations</span>
+                </div>
+                <div class="list-body">
+                  <div class="lh-row interactive"><span class="lh-lbl">No-show Rate</span><span class="lh-val">14.2%</span><span class="lh-trend up text-red">&uarr; 2.1%</span></div>
+                  <div class="lh-row interactive"><span class="lh-lbl">Reschedule Rate</span><span class="lh-val">22.3%</span><span class="lh-trend up text-red">&uarr; 3.4%</span></div>
+                  <div class="lh-row interactive"><span class="lh-lbl">Pending Confirmations</span><span class="lh-val">48</span><span class="lh-trend up text-red">&uarr; 9%</span></div>
+                  <div class="lh-row interactive"><span class="lh-lbl">Avg Scheduling Delay</span><span class="lh-val">1.6 days</span><span class="lh-trend dn text-green">&darr; 0.3 days</span></div>
+                </div>
+              </div>
+              <div class="t-panel">
+                <div class="panel-hd">
+                  <span class="panel-title">Screening Operations <i data-lucide="info" class="ico-sm text-t3"></i></span>
+                </div>
+                <div class="list-body">
+                  <div class="lh-row interactive"><span class="lh-lbl">Pending Screenings</span><span class="lh-val">68</span><span class="lh-trend up text-red">&uarr; 11%</span></div>
+                  <div class="lh-row interactive"><span class="lh-lbl">Incomplete Screenings</span><span class="lh-val">31</span><span class="lh-trend dn text-green">&darr; 8%</span></div>
+                  <div class="lh-row interactive"><span class="lh-lbl">Flagged for Review</span><span class="lh-val">19</span><span class="lh-trend up text-red">&uarr; 27%</span></div>
+                  <div class="lh-row interactive"><span class="lh-lbl">Avg Turnaround Time</span><span class="lh-val">1.6 days</span><span class="lh-trend dn text-green">&darr; 0.3 days</span></div>
+                  <div class="lh-row" style="margin-top:auto;"><span class="lh-lbl">Pass / Fail Rate</span><span class="lh-val">78% / 22%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTIONS 8-10: INTELLIGENCE & EXTERNAL -->
+            <div class="t-row t-hero-row" style="align-items: start;">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: start;">
+<div class="t-panel">
+                <div class="panel-hd">
+                  <span class="panel-title">Lead Qualification Assistance</span>
+                </div>
+                <div class="list-body">
+                  <div class="lh-row"><span class="lh-lbl">High-intent Leads</span><span class="lh-val">312</span><span class="lh-trend up text-green">&uarr; 18%</span></div>
+                  <div class="lh-row"><span class="lh-lbl">Qualified Leads</span><span class="lh-val">126</span><span class="lh-trend up text-green">&uarr; 12%</span></div>
+                  <div class="lh-row"><span class="lh-lbl">Needs Follow-up</span><span class="lh-val">84</span><span class="lh-trend up text-red">&uarr; 10%</span></div>
+                  <div class="lh-row"><span class="lh-lbl">Unqualified Leads</span><span class="lh-val">98</span><span class="lh-trend dn text-green">&darr; 8%</span></div>
+                  <div class="lh-row" style="margin-top:auto;"><span class="lh-lbl">Qualification Accepted</span><span class="lh-val">76%</span><span class="lh-trend up text-green">&uarr; 6%</span></div>
+                </div>
+              </div>
+<div class="t-panel">
+                <div class="panel-hd">
+                  <span class="panel-title">Application Review Assistance</span>
+                </div>
+                <div class="list-body">
+                  <div class="lh-row"><span class="lh-lbl">Applications Scored</span><span class="lh-val">412</span><span class="lh-trend up text-green">&uarr; 22%</span></div>
+                  <div class="lh-row"><span class="lh-lbl">Flagged for Review</span><span class="lh-val">37</span><span class="lh-trend up text-red">&uarr; 8%</span></div>
+                  <div class="lh-row"><span class="lh-lbl">Pending Review</span><span class="lh-val">23</span><span class="lh-trend dn text-green">&darr; 5%</span></div>
+                  <div class="lh-row"><span class="lh-lbl">Manual Overrides</span><span class="lh-val">18</span><span class="lh-trend">-</span></div>
+                  <div class="lh-row" style="margin-top:auto;"><span class="lh-lbl">Override Rate</span><span class="lh-val">11%</span><span class="lh-trend dn text-green">&darr; 2%</span></div>
+                </div>
+              </div>
+<div class="t-panel sla-panel" style="grid-column: span 2;">
+                <div class="panel-hd">
+                  <span class="panel-title">Response SLA Health <i data-lucide="info" class="ico-sm text-t3"></i></span>
+                </div>
+                <div class="sla-body">
+                  <table class="data-table sla-tbl">
+                    <thead>
+                      <tr>
+                        <th>SLA Window</th>
+                        <th style="text-align:right;">Leads <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                        <th>% of Total</th>
+                        <th style="text-align:right;">Avg Response Time <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="sla-row healthy interactive">
+                        <td><div class="sla-dot bg-green"></div> Within 1 hr</td>
+                        <td style="text-align:right; font-weight:600;">349</td>
+                        <td><div class="sla-bar-wrap"><div class="sla-bar bg-green" style="width:28%;"></div></div></td>
+                        <td style="text-align:right;">28m</td>
+                      </tr>
+                      <tr class="sla-row ok interactive">
+                        <td><div class="sla-dot bg-blue"></div> 1 - 4 hrs</td>
+                        <td style="text-align:right; font-weight:600;">524</td>
+                        <td><div class="sla-bar-wrap"><div class="sla-bar bg-blue" style="width:42%;"></div></div></td>
+                        <td style="text-align:right;">2h 15m</td>
+                      </tr>
+                      <tr class="sla-row warn interactive">
+                        <td><div class="sla-dot bg-amber"></div> 4 - 24 hrs</td>
+                        <td style="text-align:right; font-weight:600;">275</td>
+                        <td><div class="sla-bar-wrap"><div class="sla-bar bg-amber" style="width:22%;"></div></div></td>
+                        <td style="text-align:right;">9h 42m</td>
+                      </tr>
+                      <tr class="sla-row risk interactive">
+                        <td><div class="sla-dot bg-red"></div> Over 24 hrs</td>
+                        <td style="text-align:right; font-weight:600; color:var(--red);">100</td>
+                        <td><div class="sla-bar-wrap"><div class="sla-bar bg-red" style="width:8%;"></div></div></td>
+                        <td style="text-align:right; color:var(--red);">1d 6h</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="sla-target-note">SLA Target: First response within 1 hr</div>
+                </div>
+              </div>
+</div>
+<div class="t-panel external-panel" >
+                <div class="panel-hd">
+                  <span class="panel-title">External Agent Operations</span>
+                  <a href="#" class="view-link">View Details</a>
+                </div>
+                <div class="ext-body">
+                  <div class="ext-kpis">
+                    <div class="ek-col"><span class="ek-lbl">External Leads</span><span class="ek-val">306</span><span class="ek-trend up text-green">&uarr; 16%</span></div>
+                    <div class="ek-col"><span class="ek-lbl">Co-broke Deals</span><span class="ek-val">24</span><span class="ek-trend up text-green">&uarr; 14%</span></div>
+                    <div class="ek-col"><span class="ek-lbl">Approval Requests</span><span class="ek-val">11</span><span class="ek-trend dn text-red">&darr; 5%</span></div>
+                    <div class="ek-col"><span class="ek-lbl">Approval Pending</span><span class="ek-val">7</span><span class="ek-trend up text-red">&uarr; 3%</span></div>
+                    <div class="ek-col"><span class="ek-lbl">External Conversion</span><span class="ek-val">12.4%</span><span class="ek-trend up text-green">&uarr; 5.2%</span></div>
+                    <div class="ek-col"><span class="ek-lbl">External Lead %</span><span class="ek-val">24.6%</span><span class="ek-trend up text-green">&uarr; 5.4%</span></div>
+                  </div>
+                  <div class="ext-tbl-wrap">
+                    <div class="ext-tbl-hd">TOP EXTERNAL BROKERAGES <span style="text-transform:none; font-weight:400; color:var(--t3);">(by Co-broke Deals)</span></div>
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Brokerage</th>
+                          <th style="text-align:right;">External Leads <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                          <th style="text-align:right;">Showings <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                          <th style="text-align:right;">Applications <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                          <th style="text-align:right;">Deals Closed <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="interactive"><td>Summit Realty Group</td><td style="text-align:right;">68</td><td style="text-align:right;">42</td><td style="text-align:right;">21</td><td style="text-align:right;">8</td></tr>
+                        <tr class="interactive"><td>Metro City Brokers</td><td style="text-align:right;">54</td><td style="text-align:right;">31</td><td style="text-align:right;">15</td><td style="text-align:right;">6</td></tr>
+                        <tr class="interactive"><td>Skyline Properties</td><td style="text-align:right;">46</td><td style="text-align:right;">28</td><td style="text-align:right;">12</td><td style="text-align:right;">5</td></tr>
+                        <tr class="interactive"><td>Urban Nest Realty</td><td style="text-align:right;">38</td><td style="text-align:right;">21</td><td style="text-align:right;">9</td><td style="text-align:right;">3</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+</div>
+
+            <!-- SECTION 11: TEAM PERFORMANCE & COACHING TABLE -->
+            <div class="t-panel">
+              <div class="panel-hd">
+                <span class="panel-title">Team Performance & Coaching</span>
+                <div class="ph-actions">
+                  <div class="search-box" style="position:relative; display:flex; align-items:center;">
+                    <i data-lucide="search" style="position:absolute; left:8px; width:14px; height:14px; color:var(--t3);"></i>
+                    <input type="text" placeholder="Search agents or teams..." style="padding: 6px 12px 6px 28px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; width: 220px;">
+                  </div>
+                  <select class="card-filter"><option>Columns</option></select>
+                  <button class="outline-btn" style="padding:4px 8px; border-radius:4px;"><i data-lucide="filter"></i></button>
+                  <button class="outline-btn" style="padding:4px 8px; border-radius:4px;"><i data-lucide="download"></i></button>
+                </div>
+              </div>
+              <div class="tbl-scroll">
+                <table class="data-table coach-tbl">
+                  <thead>
+                    <tr>
+                      <th>Agent / Team <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th>Role <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:right;">Leads Assigned <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:right;">Response SLA (1hr) <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:right;">Showings Confirmed <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:right;">Apps Reviewed <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:right;">Apps Approved <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:right;">Leases Closed <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:right;">Conversion Rate <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:center;">Follow-up Risk <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:center;">Workload Health <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                      <th style="text-align:center;">Overall Health <i data-lucide="arrow-up-down" style="width:10px;height:10px;color:var(--t3);margin-left:4px;"></i></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="interactive">
+                      <td><div class="cb-wrap"><div class="ava" style="background:#1E40AF; color:#fff;">MV</div> Manoj Vajpayee</div></td>
+                      <td>Leasing Agent</td>
+                      <td style="text-align:right;">156</td>
+                      <td style="text-align:right;">1.8 hrs <span class="text-green text-xs">&uarr; 12%</span></td>
+                      <td style="text-align:right;">98</td>
+                      <td style="text-align:right;">64</td>
+                      <td style="text-align:right;">36</td>
+                      <td style="text-align:right;">22</td>
+                      <td style="text-align:right;">14.1% <span class="text-green text-xs">&uarr; 1.2%</span></td>
+                      <td style="text-align:center;"><span class="badge b-green">Low</span></td>
+                      <td style="text-align:center;"><span class="badge b-red">High</span></td>
+                      <td style="text-align:center;"><span class="badge b-green">Excellent</span></td>
+                    </tr>
+                    <tr class="interactive">
+                      <td><div class="cb-wrap"><div class="ava" style="background:#64748B; color:#fff;">SJ</div> Sarah Johnson</div></td>
+                      <td>Leasing Agent</td>
+                      <td style="text-align:right;">142</td>
+                      <td style="text-align:right;">2.3 hrs <span class="text-green text-xs">&darr; 8%</span></td>
+                      <td style="text-align:right;">86</td>
+                      <td style="text-align:right;">58</td>
+                      <td style="text-align:right;">32</td>
+                      <td style="text-align:right;">19</td>
+                      <td style="text-align:right;">13.4% <span class="text-green text-xs">&uarr; 0.8%</span></td>
+                      <td style="text-align:center;"><span class="badge b-green">Low</span></td>
+                      <td style="text-align:center;"><span class="badge b-red">High</span></td>
+                      <td style="text-align:center;"><span class="badge b-blue">Good</span></td>
+                    </tr>
+                    <tr class="interactive">
+                      <td><div class="cb-wrap"><div class="ava" style="background:#10B981; color:#fff;">DL</div> David Lee</div></td>
+                      <td>Leasing Agent</td>
+                      <td style="text-align:right;">128</td>
+                      <td style="text-align:right;">2.6 hrs <span class="text-green text-xs">&darr; 5%</span></td>
+                      <td style="text-align:right;">72</td>
+                      <td style="text-align:right;">48</td>
+                      <td style="text-align:right;">24</td>
+                      <td style="text-align:right;">16</td>
+                      <td style="text-align:right;">12.5% <span class="text-green text-xs">&uarr; 0.6%</span></td>
+                      <td style="text-align:center;"><span class="badge b-amber">Medium</span></td>
+                      <td style="text-align:center;"><span class="badge b-amber">Medium</span></td>
+                      <td style="text-align:center;"><span class="badge b-blue">Good</span></td>
+                    </tr>
+                    <tr class="interactive">
+                      <td><div class="cb-wrap"><div class="ava" style="background:#8B5CF6; color:#fff;">PS</div> Priya Shah</div></td>
+                      <td>Leasing Agent</td>
+                      <td style="text-align:right;">118</td>
+                      <td style="text-align:right;">3.1 hrs <span class="text-red text-xs">&uarr; 15%</span></td>
+                      <td style="text-align:right;">64</td>
+                      <td style="text-align:right;">42</td>
+                      <td style="text-align:right;">20</td>
+                      <td style="text-align:right;">12</td>
+                      <td style="text-align:right;">10.2% <span class="text-red text-xs">&darr; 0.6%</span></td>
+                      <td style="text-align:center;"><span class="badge b-red">High</span></td>
+                      <td style="text-align:center;"><span class="badge b-red">High</span></td>
+                      <td style="text-align:center;"><span class="badge b-red">Needs Support</span></td>
+                    </tr>
+                    <tr class="interactive" style="border-top: 2px solid var(--border-subtle);">
+                      <td><div class="cb-wrap"><div class="ava" style="background:#0F172A; color:#fff;">TN</div> Team North</div></td>
+                      <td>Team Lead</td>
+                      <td style="text-align:right; font-weight:500;">312</td>
+                      <td style="text-align:right; font-weight:500;">2.1 hrs <span class="text-red text-xs">&uarr; 10%</span></td>
+                      <td style="text-align:right; font-weight:500;">192</td>
+                      <td style="text-align:right; font-weight:500;">124</td>
+                      <td style="text-align:right; font-weight:500;">64</td>
+                      <td style="text-align:right; font-weight:500;">36</td>
+                      <td style="text-align:right; font-weight:500;">11.5% <span class="text-green text-xs">&uarr; 1.0%</span></td>
+                      <td style="text-align:center;"><span class="badge b-green">Low</span></td>
+                      <td style="text-align:center;"><span class="badge b-red">High</span></td>
+                      <td style="text-align:center;"><span class="badge b-blue">Good</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- SECTION 12: TEAM INSIGHTS & RECOMMENDATIONS -->
+            <div class="t-panel" style="background:transparent; border:none; padding:0; margin-top: 8px;">
+              <div class="panel-hd" style="border:none; padding:0 0 16px 0;"><span class="panel-title">Team Insights & Recommendations</span></div>
+              <div class="t-insights-row">
+                <div class="t-insight-card interactive">
+                  <div class="ti-ico bg-red-light text-red"><i data-lucide="clock"></i></div>
+                  <div class="ti-body">
+                    <div class="ti-title">SLA at Risk</div>
+                    <div class="ti-desc">100 leads responded outside 1-hour target.</div>
+                    <a href="#" class="view-link" style="margin-top:auto;">View details</a>
+                  </div>
+                </div>
+                <div class="t-insight-card interactive">
+                  <div class="ti-ico bg-amber-light text-amber"><i data-lucide="alert-triangle"></i></div>
+                  <div class="ti-body">
+                    <div class="ti-title">High Follow-up Risk</div>
+                    <div class="ti-desc">62 leads are overdue for follow-up.</div>
+                    <a href="#" class="view-link" style="margin-top:auto;">Take action</a>
+                  </div>
+                </div>
+                <div class="t-insight-card interactive">
+                  <div class="ti-ico bg-green-light text-green"><i data-lucide="activity"></i></div>
+                  <div class="ti-body">
+                    <div class="ti-title">Screening Delays</div>
+                    <div class="ti-desc">Avg screening time above target by 0.8 days.</div>
+                    <a href="#" class="view-link" style="margin-top:auto;">View details</a>
+                  </div>
+                </div>
+                <div class="t-insight-card interactive">
+                  <div class="ti-ico bg-blue-light text-blue"><i data-lucide="network"></i></div>
+                  <div class="ti-body">
+                    <div class="ti-title">External Agent Impact</div>
+                    <div class="ti-desc">External agents contributed 24.6% of closed deals.</div>
+                    <a href="#" class="view-link" style="margin-top:auto;">View details</a>
+                  </div>
+                </div>
+                <div class="t-insight-card interactive">
+                  <div class="ti-ico bg-red-light text-red"><i data-lucide="calendar-x"></i></div>
+                  <div class="ti-body">
+                    <div class="ti-title">Showing No-shows</div>
+                    <div class="ti-desc">No-show rate increased 2.1% this month.</div>
+                    <a href="#" class="view-link" style="margin-top:auto;">View details</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div> <!-- /team-grid -->
+        </div> <!-- /tab-team -->
+
+
+      </div> <!-- /viewport -->
+  </div> <!-- /main-wrap -->
+</div> <!-- /shell -->
+
+<script src="script.js"></script>
+</body>
+</html>
+
